@@ -1,0 +1,14 @@
+// Prisma ORM 7 schema for the ITF Instructional Design System (IDS)
+// Phase One — Part 1: Database foundation only.
+// Domain models (Users, Administrators, Area Offices, Trainers, Organizations,
+// Projects, Training Needs Assessments, Questionnaires, Programmes, Evaluations,
+// and Activity Logs) will be added cleanly in subsequent parts.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

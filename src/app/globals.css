@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant gray (&:where(.gray, .gray *));
+
+/* ==========================================================================
+   Centralized Official ITF Brand Tokens
+   Extracted from official Industrial Training Fund (itf.gov.ng) branding
+   and official ITF seal assets. Update tokens here to restyle globally.
+   ========================================================================== */
+:root {
+  --itf-crimson: #aa0000;
+  --itf-crimson-hover: #8d0000;
+  --itf-crimson-deep: #680609;
+  --itf-crimson-bright: #cf2e2e;
+  --itf-gold: #cf942f;
+  --itf-gold-bright: #e0aa45;
+  --itf-charcoal: #2e3d49;
+  --itf-slate: #37373f;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface-alt: var(--surface-alt);
+  --color-brand-text: var(--brand-text);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-border: var(--brand-border);
+  --color-gold: var(--gold-accent);
+  --color-gold-soft: var(--gold-soft);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-heading);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* ==========================================================================
+   Theme 1: Light Theme (Default)
+   ========================================================================== */
+:root,
+.light {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #171e26;
+  --surface-alt: #f4f5f7;
+  --card: #ffffff;
+  --card-foreground: #171e26;
+  --popover: #ffffff;
+  --popover-foreground: #171e26;
+  --primary: var(--itf-crimson);
+  --primary-foreground: #ffffff;
+  --secondary: #f1f3f5;
+  --secondary-foreground: #1e293b;
+  --muted: #f3f4f6;
+  --muted-foreground: #525d6b;
+  --accent: #fdf2f2;
+  --accent-foreground: var(--itf-crimson-deep);
+  --destructive: #dc2626;
+  --border: #e2e5ea;
+  --input: #d5dae2;
+  --ring: rgba(170, 0, 0, 0.35);
+  --brand-text: var(--itf-crimson);
+  --brand-soft: rgba(170, 0, 0, 0.08);
+  --brand-border: rgba(170, 0, 0, 0.22);
+  --gold-accent: var(--itf-gold);
+  --gold-soft: rgba(207, 148, 47, 0.14);
+}
+
+/* ==========================================================================
+   Theme 2: Dark Theme
+   ========================================================================== */
+.dark {
+  color-scheme: dark;
+  --background: #0d1117;
+  --foreground: #f0f4f8;
+  --surface-alt: #131922;
+  --card: #161d27;
+  --card-foreground: #f0f4f8;
+  --popover: #1a222d;
+  --popover-foreground: #f0f4f8;
+  --primary: #c81e24;
+  --primary-foreground: #ffffff;
+  --secondary: #1e2733;
+  --secondary-foreground: #e2e8f0;
+  --muted: #1e2631;
+  --muted-foreground: #9ba7b8;
+  --accent: rgba(200, 30, 36, 0.16);
+  --accent-foreground: #fca5a5;
+  --destructive: #ef4444;
+  --border: #273241;
+  --input: #2e3b4c;
+  --ring: rgba(220, 62, 68, 0.45);
+  --brand-text: #f27474;
+  --brand-soft: rgba(200, 30, 36, 0.15);
+  --brand-border: rgba(242, 116, 116, 0.28);
+  --gold-accent: var(--itf-gold-bright);
+  --gold-soft: rgba(224, 170, 69, 0.14);
+}
+
+/* ==========================================================================
+   Theme 3: Gray Theme (Neutral Slate Institutional Surface)
+   ========================================================================== */
+.gray {
+  color-scheme: light;
+  --background: #dde1e7;
+  --foreground: #192028;
+  --surface-alt: #d2d7df;
+  --card: #eff1f5;
+  --card-foreground: #192028;
+  --popover: #f3f5f8;
+  --popover-foreground: #192028;
+  --primary: var(--itf-crimson);
+  --primary-foreground: #ffffff;
+  --secondary: #cbd1da;
+  --secondary-foreground: #192028;
+  --muted: #ced4dd;
+  --muted-foreground: #444f5c;
+  --accent: rgba(170, 0, 0, 0.1);
+  --accent-foreground: var(--itf-crimson-deep);
+  --destructive: #c81e1e;
+  --border: #b8c0cc;
+  --input: #aeb7c4;
+  --ring: rgba(170, 0, 0, 0.35);
+  --brand-text: #920000;
+  --brand-soft: rgba(170, 0, 0, 0.1);
+  --brand-border: rgba(170, 0, 0, 0.26);
+  --gold-accent: #a67119;
+  --gold-soft: rgba(166, 113, 25, 0.15);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden antialiased;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Subtle institutional hero background pattern */
+.ids-grid-pattern {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
